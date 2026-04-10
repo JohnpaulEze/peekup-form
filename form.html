@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peekup Founding Ambassador Application</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --orange: #E8601A;
+    --orange-dark: #C0440E;
+    --orange-bg: #FFF3EC;
+    --orange-mid: #FDDCC8;
+    --dark: #1C2340;
+    --dark-mid: #2E3A5C;
+    --gray: #6B7280;
+    --light-gray: #E5E7EB;
+    --off-white: #F9FAFB;
+    --white: #FFFFFF;
+    --green: #16A34A;
+    --green-bg: #F0FDF4;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #F3F4F6;
+    min-height: 100vh;
+    padding: 0 0 80px;
+    color: var(--dark);
+  }
+
+  /* ── HEADER BANNER ── */
+  .form-header {
+    background: var(--dark);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header-accent {
+    height: 6px;
+    background: var(--orange);
+    width: 100%;
+  }
+
+  .header-content {
+    padding: 40px 32px 36px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .header-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .p-mark {
+    width: 40px;
+    height: 40px;
+  }
+
+  .brand-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    color: var(--white);
+    letter-spacing: -0.3px;
+  }
+
+  .brand-name span { color: var(--orange); }
+
+  .header-badge {
+    display: inline-block;
+    background: var(--orange);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+
+  .header-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px;
+    color: var(--white);
+    line-height: 1.15;
+    letter-spacing: -0.8px;
+    margin-bottom: 12px;
+  }
+
+  .header-title span { color: var(--orange); }
+
+  .header-sub {
+    font-size: 15px;
+    color: #9CA3AF;
+    line-height: 1.7;
+    max-width: 520px;
+  }
+
+  .header-stats {
+    display: flex;
+    gap: 24px;
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid #2E3A5C;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .stat-val {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    color: var(--orange);
+    font-weight: 700;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: #6B7280;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── FORM WRAPPER ── */
+  .form-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+
+  /* ── SECTION DIVIDER ── */
+  .section-divider {
+    background: var(--dark);
+    border-radius: 10px;
+    padding: 18px 24px;
+    margin: 28px 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .section-num {
+    background: var(--orange);
+    color: white;
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    color: var(--white);
+    letter-spacing: -0.2px;
+  }
+
+  .section-desc {
+    font-size: 13px;
+    color: #6B7280;
+    margin-top: 2px;
+  }
+
+  /* ── QUESTION CARD ── */
+  .q-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 14px;
+    border: 1.5px solid var(--light-gray);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .q-card:focus-within {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(232, 96, 26, 0.08);
+  }
+
+  .q-label {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+
+  .q-required {
+    color: var(--orange);
+    margin-left: 3px;
+  }
+
+  .q-hint {
+    font-size: 13px;
+    color: var(--gray);
+    margin-bottom: 14px;
+    line-height: 1.5;
+    font-style: italic;
+  }
+
+  /* Inputs */
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="url"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1.5px solid var(--light-gray);
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--dark);
+    background: var(--off-white);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    appearance: none;
+    outline: none;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(232, 96, 26, 0.1);
+    background: white;
+  }
+
+  input::placeholder, textarea::placeholder {
+    color: #9CA3AF;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 100px;
+    line-height: 1.6;
+  }
+
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B7280' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    padding-right: 40px;
+    cursor: pointer;
+  }
+
+  /* Radio / Checkbox groups */
+  .options-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .options-grid.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .option-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 1.5px solid var(--light-gray);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: var(--off-white);
+  }
+
+  .option-item:hover {
+    border-color: var(--orange-mid);
+    background: var(--orange-bg);
+  }
+
+  .option-item input[type="radio"],
+  .option-item input[type="checkbox"] {
+    width: auto;
+    min-width: 18px;
+    height: 18px;
+    margin-top: 1px;
+    padding: 0;
+    accent-color: var(--orange);
+    flex-shrink: 0;
+    background: white;
+    border: 1.5px solid var(--light-gray);
+  }
+
+  .option-label {
+    font-size: 14px;
+    color: var(--dark);
+    line-height: 1.5;
+  }
+
+  .option-sub {
+    font-size: 12px;
+    color: var(--gray);
+    margin-top: 2px;
+  }
+
+  /* Scale rating */
+  .scale-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .scale-label-ends {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--gray);
+    margin-bottom: 10px;
+  }
+
+  .scale-btn {
+    width: 44px;
+    height: 44px;
+    border: 1.5px solid var(--light-gray);
+    border-radius: 8px;
+    background: var(--off-white);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gray);
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .scale-btn:hover, .scale-btn.active {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: white;
+  }
+
+  /* Callout note */
+  .note-box {
+    background: var(--orange-bg);
+    border-left: 4px solid var(--orange);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 20px 0;
+    font-size: 13px;
+    color: var(--dark);
+    line-height: 1.6;
+  }
+
+  .note-box strong { color: var(--orange); }
+
+  /* Voice note prompt */
+  .voice-card {
+    background: var(--dark);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 14px;
+    border: 1.5px solid var(--dark-mid);
+  }
+
+  .voice-label {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .voice-hint {
+    font-size: 13px;
+    color: #9CA3AF;
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+
+  .voice-prompt {
+    background: var(--dark-mid);
+    border-radius: 8px;
+    padding: 16px;
+    font-size: 14px;
+    color: #FFD0A8;
+    font-style: italic;
+    line-height: 1.6;
+    border-left: 3px solid var(--orange);
+    margin-bottom: 16px;
+  }
+
+  .voice-input {
+    background: var(--dark-mid) !important;
+    border-color: #3A4870 !important;
+    color: white !important;
+  }
+
+  .voice-input::placeholder { color: #6B7280 !important; }
+
+  .voice-badge {
+    display: inline-block;
+    background: var(--orange);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+
+  /* Submit section */
+  .submit-section {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 36px 28px;
+    margin-top: 28px;
+    border: 1.5px solid var(--light-gray);
+    text-align: center;
+  }
+
+  .submit-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    color: var(--dark);
+    margin-bottom: 8px;
+    letter-spacing: -0.4px;
+  }
+
+  .submit-sub {
+    font-size: 14px;
+    color: var(--gray);
+    margin-bottom: 28px;
+    line-height: 1.6;
+  }
+
+  .submit-btn {
+    background: var(--orange);
+    color: white;
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    padding: 16px 48px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    display: inline-block;
+    text-decoration: none;
+  }
+
+  .submit-btn:hover {
+    background: var(--orange-dark);
+    transform: translateY(-1px);
+  }
+
+  .submit-btn:active {
+    transform: translateY(0);
+  }
+
+  .submit-note {
+    font-size: 12px;
+    color: #9CA3AF;
+    margin-top: 16px;
+    line-height: 1.5;
+  }
+
+  /* Progress bar */
+  .progress-bar-wrap {
+    background: var(--dark);
+    padding: 14px 32px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .progress-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .progress-track {
+    flex: 1;
+    height: 4px;
+    background: var(--dark-mid);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--orange);
+    border-radius: 2px;
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+
+  .progress-label {
+    font-size: 12px;
+    color: #6B7280;
+    white-space: nowrap;
+    font-weight: 500;
+  }
+
+  /* Two column layout for short fields */
+  .two-col-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  @media (max-width: 540px) {
+    .two-col-fields { grid-template-columns: 1fr; }
+    .options-grid.two-col { grid-template-columns: 1fr; }
+    .header-title { font-size: 26px; }
+    .scale-btn { width: 38px; height: 38px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<div class="form-header">
+  <div class="header-accent"></div>
+  <div class="header-content">
+    <div class="header-brand">
+    </div>
+    <div class="header-badge">Founding Ambassador Application</div>
+    <h1 class="header-title">Join PEEKUP - The Team<br>Building <span>Enugu's First Delivery Infrastructure</span></h1>
+    <p class="header-sub">We're looking for influential students across Enugu campuses to help launch Peekup — Nigeria's first hyperlocal delivery platform built specifically for Enugu. This isn't a volunteer role. You'll be compensated, recognised, and given real responsibility.</p>
+    <div class="header-stats">
+      <div class="stat">
+        <span class="stat-val">15-20</span>
+        <span class="stat-label">Total spots</span>
+      </div>
+      <div class="stat">
+        <span class="stat-val">₦5k–₦15k</span>
+        <span class="stat-label">Monthly Data stipend</span>
+      </div>
+      <div class="stat">
+        <span class="stat-val">10+ Campuses</span>
+        <span class="stat-label">UNEc · ESUT · IMT + more</span>
+      </div>
+      <div class="stat">
+        <span class="stat-val">May 2026</span>
+        <span class="stat-label">Launch date</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PROGRESS BAR ── -->
+<div class="progress-bar-wrap">
+  <div class="progress-inner">
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <span class="progress-label" id="progressLabel">0% complete</span>
+  </div>
+</div>
+
+<!-- ── FORM ── -->
+<div class="form-wrap">
+
+  <!-- ══ SECTION 1: PERSONAL INFO ══ -->
+  <div class="section-divider">
+    <div class="section-num">1</div>
+    <div>
+      <div class="section-title">Personal Information</div>
+      <div class="section-desc">Basic details so we know who you are</div>
+    </div>
+  </div>
+
+  <div class="two-col-fields">
+    <div class="q-card">
+      <div class="q-label">Full Name <span class="q-required">*</span></div>
+      <input type="text" placeholder="e.g. Chidera Okafor" required/>
+    </div>
+    <div class="q-card">
+      <div class="q-label">Phone Number <span class="q-required">*</span></div>
+      <input type="tel" placeholder="+234 800 000 0000" required/>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-label">Email Address <span class="q-required">*</span></div>
+    <input type="email" placeholder="yourname@email.com" required/>
+  </div>
+
+  <!-- ══ SECTION 2: CAMPUS INFO ══ -->
+  <div class="section-divider">
+    <div class="section-num">2</div>
+    <div>
+      <div class="section-title">Campus Information</div>
+      <div class="section-desc">Tell us where you are and what you study</div>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-label">University / Institution <span class="q-required">*</span></div>
+    <select required>
+      <option value="" disabled selected>Select your institution</option>
+      <option>University of Nigeria, Nsukka (UNN)</option>
+      <option>Enugu State University of Science & Technology (ESUT)</option>
+      <option>Institute of Management & Technology (IMT)</option>
+      <option>Godfrey Okoye University</option>
+      <option>Caritas University</option>
+      <option>Coal City University</option>
+      <option>Renaissance University</option>
+      <option>OSISATECH</option>
+      <option>Enugu State Polytechnic</option>
+      <option>Other (specify below)</option>
+    </select>
+  </div>
+
+  <div class="two-col-fields">
+    <div class="q-card">
+      <div class="q-label">Department / Course <span class="q-required">*</span></div>
+      <input type="text" placeholder="e.g. Computer Science" required/>
+    </div>
+    <div class="q-card">
+      <div class="q-label">Year of Study <span class="q-required">*</span></div>
+      <select required>
+        <option value="" disabled selected>Select year</option>
+        <option>100 Level</option>
+        <option>200 Level</option>
+        <option>300 Level</option>
+        <option>400 Level</option>
+        <option>500 Level</option>
+        <option>Postgraduate</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- ══ SECTION 3: SOCIAL MEDIA REACH ══ -->
+  <div class="section-divider">
+    <div class="section-num">3</div>
+    <div>
+      <div class="section-title">Your Social Media Reach</div>
+      <div class="section-desc">We need to see your existing presence — be honest, we verify</div>
+    </div>
+  </div>
+
+  <div class="note-box">
+    <strong>Why we ask this:</strong> We're not looking for the biggest accounts — we're looking for accounts with real, engaged audiences. A 600-follower account where people actually reply and share is worth more to us than 10,000 ghost followers.
+  </div>
+
+  <div class="two-col-fields">
+    <div class="q-card">
+      <div class="q-label">Instagram Handle</div>
+      <div class="q-hint">Leave blank if you don't have one</div>
+      <input type="text" placeholder="@yourhandle"/>
+    </div>
+    <div class="q-card">
+      <div class="q-label">TikTok Handle</div>
+      <div class="q-hint">Leave blank if you don't have one</div>
+      <input type="text" placeholder="@yourhandle"/>
+    </div>
+  </div>
+
+  <div class="two-col-fields">
+    <div class="q-card">
+      <div class="q-label">Twitter / X Handle</div>
+      <input type="text" placeholder="@yourhandle"/>
+    </div>
+    <div class="q-card">
+      <div class="q-label">Approximate Total Followers <span class="q-required">*</span></div>
+      <div class="q-hint">Across all your active platforms combined</div>
+      <select required>
+        <option value="" disabled selected>Select range</option>
+        <option>Under 300</option>
+        <option>300 – 1,000</option>
+        <option>1,000 – 3,000</option>
+        <option>3,000 – 10,000</option>
+        <option>10,000+</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-label">How often do you post content online? <span class="q-required">*</span></div>
+    <div class="options-grid">
+      <label class="option-item">
+        <input type="radio" name="post_freq" value="daily"/>
+        <div><div class="option-label">Daily or almost daily</div></div>
+      </label>
+      <label class="option-item">
+        <input type="radio" name="post_freq" value="weekly"/>
+        <div><div class="option-label">A few times a week</div></div>
+      </label>
+      <label class="option-item">
+        <input type="radio" name="post_freq" value="occasional"/>
+        <div><div class="option-label">Once a week or less</div></div>
+      </label>
+      <label class="option-item">
+        <input type="radio" name="post_freq" value="rarely"/>
+        <div><div class="option-label">Rarely — but I can commit to posting more for this role</div></div>
+      </label>
+    </div>
+  </div>
+
+  <!-- ══ SECTION 4: WHATSAPP NETWORK ══ -->
+  <div class="section-divider">
+    <div class="section-num">4</div>
+    <div>
+      <div class="section-title">Your WhatsApp Network</div>
+      <div class="section-desc">WhatsApp is Enugu's most powerful distribution channel — this matters a lot</div>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-label">How many WhatsApp groups are you currently active in? <span class="q-required">*</span></div>
+    <div class="q-hint">Include faculty, hostel, department, and personal groups — any group where your message would be seen</div>
+    <div class="options-grid two-col">
+      <label class="option-item">
+        <input type="radio" name="wa_groups" value="5-10"/>
+        <div class="option-label">5 – 10 groups</div>
+      </label>
+      <label class="option-item">
+        <input type="radio" name="wa_groups" value="10-20"/>
+        <div class="option-label">10 – 20 groups</div>
+      </label>
+      <label class="option-item">
+        <input type="radio" name="wa_groups" value="20-30"/>
+        <div class="option-label">20 – 30 groups</div>
+      </label>
+      <label class="option-item">
+        <input type="radio" name="wa_groups" value="30+"/>
+        <div class="option-label">30+ groups</div>
+      </label>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-label">Are you an admin in any WhatsApp groups? <span class="q-required">*</span></div>
+    <div class="options-grid">
+      <label class="option-item">
+        <input type="radio" name="wa_admin" value="yes_multiple"/>
+        <div>
+          <div class="option-label">Yes — I admin multiple groups</div>
+          <div class="option-sub">Faculty group, hostel group, association group, etc.</div>
+        </div>
+      </label>
+      <label class="option-item">
+        <input type="radio" name="wa_admin" value="yes_one"/>
+        <div>
+          <div class="option-label">Yes — I admin at least one group</div>
+        </div>
+      </label>
+      <label class="option-item">
+        <input type="radio" name="wa_admin" value="no"/>
+        <div>
+          <div class="option-label">No, but I'm active in groups and my messages get read</div>
+        </div>
+      </label>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-label">Which types of groups are you most active in? <span class="q-required">*</span></div>
+    <div class="q-hint">Select all that apply</div>
+    <div class="options-grid two-col">
+      <label class="option-item">
+        <input type="checkbox" name="wa_types" value="faculty"/>
+        <div class="option-label">Faculty / department groups</div>
+      </label>
+      <label class="option-item">
+        <input type="checkbox" name="wa_types" value="hostel"/>
+        <div class="option-label">Hostel groups</div>
+      </label>
+      <label class="option-item">
+        <input type="checkbox" name="wa_types" value="student_union"/>
+        <div class="option-label">Student union groups</div>
+      </label>
+      <label class="option-item">
+        <input type="checkbox" name="wa_types" value="association"/>
+        <div class="option-label">Campus association groups</div>
+      </label>
+      <label class="option-item">
+        <input type="checkbox" name="wa_types" value="course"/>
+        <div class="option-label">Course / study groups</div>
+      </label>
+      <label class="option-item">
+        <input type="checkbox" name="wa_types" value="business"/>
+        <div class="option-label">Business / buy & sell groups</div>
+      </label>
+    </div>
+  </div>
+
+  <!-- ══ SECTION 5: CAMPUS PRESENCE ══ -->
+  <div class="section-divider">
+    <div class="section-num">5</div>
+    <div>
+      <div class="section-title">Campus Presence & Influence</div>
+      <div class="section-desc">We're looking for people who already have reach on campus — not just online</div>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-label">What campus activities or roles are you involved in? <span class="q-required">*</span></div>
+    <div class="q-hint">Select all that apply — be honest, this isn't a competition</div>
+    <div class="options-grid">
+      <label class="option-item">
+        <input type="checkbox" name="campus_role" value="student_union"/>
+        <div>
+          <div class="option-label">Student Union / Government</div>
+          <div class="option-sub">Any elected or appointed leadership role</div>
+        </div>
+      </label>
+      <label class="option-item">
+        <input type="checkbox" name="campus_role" value="dept_leader"/>
+        <div>
+          <div class="option-label">Department / Faculty Leader</div>
+          <div class="option-sub">Course rep, class governor, departmental officer</div>
+        </div>
+      </label>
+      <label class="option-item">
+        <input type="checkbox" name="campus_role" value="content_creator"/>
+        <div>
+          <div class="option-label">Campus Content Creator</div>
+          <div class="option-sub">You regularly create content your campus follows</div>
+        </div>
+      </label>
+      <label class="option-item">
+        <input type="checkbox" name="campus_role" value="event_organizer"/>
+        <div>
+          <div class="option-label">Event Organizer</div>
+          <div class="option-sub">You've planned or helped run campus events</div>
+        </div>
+      </label>
+      <label class="option-item">
+        <input type="checkbox" name="campus_role" value="hostel_leader"/>
+        <div>
+          <div class="option-label">Hostel Leader / House Captain</div>
+        </div>
+      </label>
+      <label class="option-item">
+        <input type="checkbox" name="campus_role" value="club_leader"/>
+        <div>
+          <div class="option-label">Club / Society Leader or Active Member</div>
+          <div class="option-sub">Religious, professional, or social associations</div>
+        </div>
+      </label>
+      <label class="option-item">
+        <input type="checkbox" name="campus_role" value="business"/>
+        <div>
+          <div class="option-label">I run a campus business or side hustle</div>
+          <div class="option-sub">Selling goods, services, or anything on campus</div>
+        </div>
+      </label>
+      <label class="option-item">
+        <input type="checkbox" name="campus_role" value="none"/>
+        <div>
+          <div class="option-label">None of the above — but I'm well-known and connected on campus</div>
+        </div>
+      </label>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-label">How would you describe your reputation on campus? <span class="q-required">*</span></div>
+    <div class="options-grid">
+      <label class="option-item">
+        <input type="radio" name="reputation" value="very_known"/>
+        <div>
+          <div class="option-label">Very well known — most people on campus know me by name or face</div>
+        </div>
+      </label>
+      <label class="option-item">
+        <input type="radio" name="reputation" value="department"/>
+        <div>
+          <div class="option-label">Well known in my department / faculty</div>
+        </div>
+      </label>
+      <label class="option-item">
+        <input type="radio" name="reputation" value="circles"/>
+        <div>
+          <div class="option-label">Known and trusted within my circles and social groups</div>
+        </div>
+      </label>
+      <label class="option-item">
+        <input type="radio" name="reputation" value="growing"/>
+        <div>
+          <div class="option-label">Still building my presence but I'm visible and active</div>
+        </div>
+      </label>
+    </div>
+  </div>
+
+  <!-- ══ SECTION 6: MOTIVATION & FIT ══ -->
+  <div class="section-divider">
+    <div class="section-num">6</div>
+    <div>
+      <div class="section-title">Motivation & Brand Fit</div>
+      <div class="section-desc">We need to understand why you want this and how you think</div>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-label">Why do you want to be a Peekup Campus Ambassador? <span class="q-required">*</span></div>
+    <div class="q-hint">Be specific. We can tell the difference between someone who wants to build something and someone who just wants the stipend. Both are honest — only one is what we're looking for.</div>
+    <textarea placeholder="Tell us what genuinely draws you to this. The more specific to your campus and experience, the better." rows="5" required></textarea>
+  </div>
+
+  <div class="q-card">
+    <div class="q-label">Describe a time you convinced a group of people to try something new <span class="q-required">*</span></div>
+    <div class="q-hint">This is the most important question on this form. It doesn't have to be big — it just needs to be real.</div>
+    <textarea placeholder="E.g. organised a group buy on campus, got your department to adopt a new study method, convinced friends to use a new app, ran a campus event..." rows="5" required></textarea>
+  </div>
+
+  <div class="q-card">
+    <div class="q-label">Are you interested in the Lead Ambassador role? <span class="q-required">*</span></div>
+    <div class="q-hint">Lead Ambassadors earn ₦10k–₦15k/month, coordinate other ambassadors on their campus, and are first in line for future paid roles at Peekup post-launch.</div>
+    <div class="options-grid">
+      <label class="option-item">
+        <input type="radio" name="lead_interest" value="yes"/>
+        <div>
+          <div class="option-label">Yes — I want to be considered for the Lead Ambassador role</div>
+          <div class="option-sub">I'm confident I can coordinate and lead others on my campus</div>
+        </div>
+      </label>
+      <label class="option-item">
+        <input type="radio" name="lead_interest" value="no"/>
+        <div>
+          <div class="option-label">No — I'd prefer the standard Campus Ambassador role</div>
+          <div class="option-sub">I want to focus on my own campus activities without managing others</div>
+        </div>
+      </label>
+      <label class="option-item">
+        <input type="radio" name="lead_interest" value="open"/>
+        <div>
+          <div class="option-label">Open to either — let Peekup decide based on the team</div>
+        </div>
+      </label>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-label">How many hours per week can you realistically commit to this? <span class="q-required">*</span></div>
+    <div class="q-hint">Be honest. We'd rather know upfront than have someone over-commit and underdeliver.</div>
+    <div class="options-grid two-col">
+      <label class="option-item">
+        <input type="radio" name="hours" value="1-3"/>
+        <div class="option-label">1–3 hours/week</div>
+      </label>
+      <label class="option-item">
+        <input type="radio" name="hours" value="3-6"/>
+        <div class="option-label">3–6 hours/week</div>
+      </label>
+      <label class="option-item">
+        <input type="radio" name="hours" value="6-10"/>
+        <div class="option-label">6–10 hours/week</div>
+      </label>
+      <label class="option-item">
+        <input type="radio" name="hours" value="10+"/>
+        <div class="option-label">10+ hours/week</div>
+      </label>
+    </div>
+  </div>
+
+  <!-- ══ SECTION 7: VOICE NOTE ══ -->
+  <div class="section-divider">
+    <div class="section-num">7</div>
+    <div>
+      <div class="section-title">The Voice Note (Optional but Prioritised)</div>
+      <div class="section-desc">This single step separates serious candidates from the rest</div>
+    </div>
+  </div>
+
+  <div class="voice-card">
+    <div class="voice-badge">High priority</div>
+    <div class="voice-label">Record a 60-second voice note and share the link</div>
+    <div class="voice-hint">Record yourself answering the question below. Send it on WhatsApp to +234 (Peekup number) or upload to any file sharing link (Google Drive, Dropbox, voice memo link) and paste it below.</div>
+    <div class="voice-prompt">
+      "In 60 seconds — tell us why Peekup belongs in Enugu, and why you're the right person to represent it on your campus."
+    </div>
+    <input type="url" class="voice-input" placeholder="Paste voice note link here (Google Drive, WhatsApp, audio upload)"/>
+    <div style="margin-top: 10px; font-size: 12px; color: #6B7280;">Can't do a voice note? No problem — skip it. It's optional. But applications with voice notes are reviewed first.</div>
+  </div>
+
+  <!-- ══ SECTION 8: AVAILABILITY ══ -->
+  <div class="section-divider">
+    <div class="section-num">8</div>
+    <div>
+      <div class="section-title">Availability & Agreement</div>
+      <div class="section-desc">Final checks before you submit</div>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-label">Are you available for the full 6-week program? <span class="q-required">*</span></div>
+    <div class="q-hint">March 20 – April 30, 2026. We understand exams and coursework exist — but consistent availability is essential.</div>
+    <div class="options-grid">
+      <label class="option-item">
+        <input type="radio" name="availability" value="full"/>
+        <div class="option-label">Yes — fully available for the entire 6 weeks</div>
+      </label>
+      <label class="option-item">
+        <input type="radio" name="availability" value="mostly"/>
+        <div>
+          <div class="option-label">Mostly available — a few busy weeks but I can manage</div>
+          <div class="option-sub">Explain briefly in the box below</div>
+        </div>
+      </label>
+      <label class="option-item">
+        <input type="radio" name="availability" value="limited"/>
+        <div>
+          <div class="option-label">Limited availability — significant commitments during this period</div>
+          <div class="option-sub">Consider applying for a future cohort</div>
+        </div>
+      </label>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-label">Any important dates or commitments we should know about?</div>
+    <div class="q-hint">Exams, travel, NYSC, family events — anything that might affect your availability</div>
+    <textarea placeholder="Optional — but helpful for us to know upfront" rows="3"></textarea>
+  </div>
+
+  <div class="q-card">
+    <div class="q-label">How did you hear about this? <span class="q-required">*</span></div>
+    <div class="options-grid two-col">
+      <label class="option-item">
+        <input type="radio" name="source" value="whatsapp"/>
+        <div class="option-label">WhatsApp group or status</div>
+      </label>
+      <label class="option-item">
+        <input type="radio" name="source" value="instagram"/>
+        <div class="option-label">Instagram</div>
+      </label>
+      <label class="option-item">
+        <input type="radio" name="source" value="tiktok"/>
+        <div class="option-label">TikTok</div>
+      </label>
+      <label class="option-item">
+        <input type="radio" name="source" value="twitter"/>
+        <div class="option-label">Twitter / X</div>
+      </label>
+      <label class="option-item">
+        <input type="radio" name="source" value="friend"/>
+        <div class="option-label">A friend told me</div>
+      </label>
+      <label class="option-item">
+        <input type="radio" name="source" value="flyer"/>
+        <div class="option-label">Campus flyer / poster</div>
+      </label>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-label">I confirm that everything I've shared in this application is accurate <span class="q-required">*</span></div>
+    <label class="option-item">
+      <input type="checkbox" name="confirm" value="yes" required/>
+      <div>
+        <div class="option-label">Yes — all information is accurate. I understand that misrepresentation disqualifies my application.</div>
+      </div>
+    </label>
+  </div>
+
+  <!-- ── SUBMIT ── -->
+  <div class="submit-section">
+    <div class="submit-title">Ready to Apply?</div>
+    <p class="submit-sub">Applications are reviewed on a rolling basis. If you're shortlisted, you'll receive a call or WhatsApp message within 5–7 days. Only 20 spots are available across all campuses.</p>
+    <button class="submit-btn" onclick="handleSubmit()">Submit My Application →</button>
+    <p class="submit-note">By submitting, you agree to be contacted by the Peekup team via WhatsApp or phone regarding your application. We do not share your information with third parties.</p>
+  </div>
+
+</div>
+
+<script>
+  // Progress bar based on filled required fields
+  function updateProgress() {
+    const required = document.querySelectorAll('[required], [name]');
+    const filled = document.querySelectorAll('input:not([type="radio"]):not([type="checkbox"]):not([type="url"])[required]:not([value=""]), select[required]:not([value=""]), textarea[required]');
+    
+    const totalSections = 8;
+    const allInputs = document.querySelectorAll('input[type="text"], input[type="email"], input[type="tel"], select, textarea');
+    const filledInputs = Array.from(allInputs).filter(el => el.value && el.value.trim() !== '');
+    const checkedRadios = document.querySelectorAll('input[type="radio"]:checked, input[type="checkbox"]:checked');
+    
+    const totalAnswerable = allInputs.length + 12; // rough estimate of radios/checkboxes
+    const answered = filledInputs.length + checkedRadios.length;
+    
+    const pct = Math.min(Math.round((answered / totalAnswerable) * 100), 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressLabel').textContent = pct + '% complete';
+  }
+
+  document.addEventListener('input', updateProgress);
+  document.addEventListener('change', updateProgress);
+
+  // Scale buttons
+  document.querySelectorAll('.scale-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const group = this.closest('.scale-row');
+      group.querySelectorAll('.scale-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      updateProgress();
+    });
+  });
+
+  // Submit handler
+  function handleSubmit() {
+    const requiredInputs = document.querySelectorAll('[required]');
+    let allFilled = true;
+    requiredInputs.forEach(input => {
+      if (!input.value || input.value.trim() === '') {
+        allFilled = false;
+        input.closest('.q-card') && (input.closest('.q-card').style.borderColor = '#E8601A');
+      }
+    });
+
+    if (allFilled) {
+      alert('Application submitted successfully! 🎉\n\nThank you for applying to be a Peekup Founding Campus Ambassador.\n\nIf shortlisted, you\'ll hear from us via WhatsApp or phone within 5–7 days.\n\nKeep an eye on your messages.\n\n— The Peekup Team');
+    } else {
+      alert('Please fill in all required fields before submitting.');
+    }
+  }
+</script>
+
+</body>
+</html>
